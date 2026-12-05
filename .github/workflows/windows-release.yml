@@ -33,7 +33,13 @@ jobs:
       # v0.1.32 の失敗原因: RUNNER_TEMP の Windows 形式パス(D:\a\_temp)の「\」が崩れて cp が失敗した。
       - name: fetch poppler sidecar binaries
         shell: bash
-        run: RUNNER_TEMP="$(cygpath -u "$RUNNER_TEMP")" bash scripts/fetch-poppler-sidecars.sh
+        run: |
+          # poppler-26.09.0 では share/ が Library/ の外にある(2つ目の失敗原因)。
+          sed -i 's|cp -r "$(dirname "$BIN")/share/poppler"|cp -r "$(dirname "$(dirname "$BIN")")/share/poppler"|' scripts/fetch-poppler-sidecars.sh
+          grep -n 'share/poppler"' scripts/fetch-poppler-sidecars.sh
+          RUNNER_TEMP="$(cygpath -u "$RUNNER_TEMP")" bash scripts/fetch-poppler-sidecars.sh
+          test -f src-tauri/binaries/poppler/bin/pdftoppm.exe
+          test -d src-tauri/binaries/poppler/share/poppler/cMap
       - uses: actions/checkout@v4
         with:
           repository: aon-co-jp/rs-FFmpeg
