@@ -2,6 +2,12 @@
 
 Version / 版: `v0.1.32` (2026-10-06) - https://github.com/aon-co-jp/make-disk/releases/tag/v0.1.32
 
+## Windows
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [make-disk_0.1.32_x64-setup.exe](https://github.com/aon-co-jp/make-disk/releases/download/v0.1.32/make-disk_0.1.32_x64-setup.exe) | 126.6 MB | 5494b798a07c0bba263fa05f839aacef22328ad038ddb46dfe0b5a1317931e71 |
+
 ## macOS
 
 | File | Size | SHA-256 |
